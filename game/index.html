@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The Word Bakery — 36 orders, 3 days, 6 power-ups, 48-word recipe book</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <h1>&#127838; THE WORD BAKERY <span class="sub">36 ORDERS &middot; 3 DAYS &middot; 6 POWER-UPS &middot; 48-WORD RECIPE BOOK</span></h1>
+    <p class="tagline">Picky customers order words. You bake them from a 7-letter pantry. Serve all 36 orders and the bakery is yours.</p>
+  </header>
+
+  <div id="hud">
+    <span class="pill">Score <b id="hScore">0</b></span>
+    <span class="pill">Coins <b id="hCoins">0</b></span>
+    <span class="pill">Day <b id="hDay">1</b>/3</span>
+    <span class="pill">Order <b id="hOrder">1</b><span id="hOrderDen">/12</span></span>
+    <span class="pill">Streak <b id="hStreak">0</b> &#128293;</span>
+    <span class="pill">Whisks <b id="hLives">&#129379;&#129379;&#129379;</b></span>
+  </div>
+  <div id="timerbar"><div id="timerfill"></div></div>
+
+  <div id="order">
+    <div class="who" id="oWho"></div>
+    <div class="mood" id="oMood"></div>
+    <div class="want" id="oWant"></div>
+    <div class="reward" id="oReward"></div>
+    <div class="hint" id="oHint"></div>
+  </div>
+
+  <div id="current"></div>
+  <div id="rack"></div>
+  <div id="letterpick"></div>
+  <div class="btnrow">
+    <button id="btnServe">&#127838; Serve word</button>
+    <button id="btnClear" class="ghost">Clear</button>
+    <button id="btnShuffle" class="ghost">Shuffle rack</button>
+  </div>
+  <div id="feedback"></div>
+
+  <div class="panels">
+    <div class="panel">
+      <h2>&#129366; Pantry Power-Ups</h2>
+      <div id="shop"></div>
+    </div>
+    <div class="panel">
+      <h2>&#128214; Recipe Book <span id="bookCount">(0/48)</span></h2>
+      <div id="booklist"><span class="empty">Nothing baked yet — serve your first order!</span></div>
+    </div>
+  </div>
+  <p class="footer">Click tiles or type on your keyboard. Enter serves, Backspace removes a letter. Best score is saved on this device.</p>
+</div>
+
+<div class="overlay" id="ovStart">
+  <div class="card">
+    <div class="big">&#127838;</div>
+    <h2>Welcome to The Word Bakery</h2>
+    <p>You are the new baker. Customers walk in and order <b>words</b> — not cakes. Each one is picky: a length, a starting letter, a double letter, a rare letter…</p>
+    <ol>
+      <li><b>Read the order.</b> Every customer tells you exactly what kind of word they want.</li>
+      <li><b>Build it</b> from your 7-letter pantry rack. Click tiles or type.</li>
+      <li><b>Serve it</b> before the oven timer runs out. Real words only — the bakery checks!</li>
+    </ol>
+    <p>Serve all <b>36 orders across 3 days</b>, spend coins on <b>6 pantry power-ups</b>, keep your <b>streak</b> alive, and fill the <b>48-word recipe book</b>. Lose 3 whisks and the bakery closes.</p>
+    <p>Order <b>36</b> is the <b>Food Critic</b> — one word, three times the points. Impress him and the bakery is yours.</p>
+    <p id="bestLine"></p>
+    <button id="btnStart">Open the bakery</button>
+  </div>
+</div>
+
+<div class="overlay hidden" id="ovDay">
+  <div class="card">
+    <div class="big">&#127881;</div>
+    <h2 id="dayTitle">Day 1 complete!</h2>
+    <p id="dayText"></p>
+    <div class="stats" id="dayStats"></div>
+    <button id="btnNextDay">Start the next day</button>
+  </div>
+</div>
+
+<div class="overlay hidden" id="ovWin">
+  <div class="card">
+    <div class="big">&#127942;</div>
+    <h2>YOU WIN — Master Baker!</h2>
+    <p>All 36 orders served, all 3 days survived. The Word Bakery is yours, and the recipe book holds your 36 words.</p>
+    <div class="stats" id="winStats"></div>
+    <p id="winBook"></p>
+    <button id="btnAgain">Bake again</button>
+  </div>
+</div>
+
+<div class="overlay hidden" id="ovLose">
+  <div class="card">
+    <div class="big">&#128546;</div>
+    <h2>The bakery closed…</h2>
+    <p id="loseText"></p>
+    <div class="stats" id="loseStats"></div>
+    <button id="btnRetry">Try again tomorrow</button>
+  </div>
+</div>
+<script src="data.js"></script>
+<script src="game.js"></script>
+</body>
+</html>
